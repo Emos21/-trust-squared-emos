@@ -1,0 +1,4 @@
+export const POOL_CONTRACT = "0x559Fc954873E175Ad8e0334cad4b80CB6D9f1A99"//import.meta.env.POOL_CONTRACT
+export const SF_FORWARDER = "0xcfA132E353cB4E398080B9700609bb008eceB125"
+export const GOODDOLLAR = "0x62B8B11039FcfE5aB0C56E502b1C372A3d2a9c7A"
+export const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3000';

@@ -1,0 +1,24 @@
+{
+  "name": "@trustsquared/subgraph",
+  "license": "MIT",
+  "version": "1.0.5",
+  "scripts": {
+    "prepare": "mustache config/${0}.json subgraph.template.yaml > subgraph.yaml",
+    "codegen": "graph codegen",
+    "build": "yarn build:copyabi && yarn codegen && graph build",
+    "build:copyabi": "find ../hardhat/artifacts/contracts/ -type f -not -name '*.dbg.json' -exec cp '{}' ./abis/ \\;",
+    "deploy": "graph auth --studio $STUDIO_PROD_KEY; graph deploy --studio trustsquared --version-label=v$npm_package_version",
+    "deploy-dev": "yarn prepare celo-dev;graph auth --studio $STUDIO_PROD_KEY; graph deploy --studio trustsquared --version-label= --version-label=dev-v$npm_package_version",
+    "create-local": "graph create --node http://localhost:8020/ scaffold-eth/your-contract",
+    "remove-local": "graph remove --node http://localhost:8020/ scaffold-eth/your-contract",
+    "deploy-local": "graph deploy --node http://localhost:8020/ --ipfs http://localhost:5001 scaffold-eth/your-contract",
+    "ship-local": "yarn codegen && yarn build && yarn deploy-local"
+  },
+  "dependencies": {
+    "@graphprotocol/graph-cli": "^0.67.2",
+    "@graphprotocol/graph-ts": "^0.32.0"
+  },
+  "devDependencies": {
+    "mustache": "^4.2.0"
+  }
+}
