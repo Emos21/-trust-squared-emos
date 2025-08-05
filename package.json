@@ -28,6 +28,6 @@
   ],
   "packageManager": "yarn@4.5.1",
   "dependencies": {
-    "@wagmi/core": "^2.18.0"
+    "@wagmi/core": "^2.18.1"
   }
 }
